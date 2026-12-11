@@ -1,0 +1,364 @@
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --blue: #83d5f1;
+  --blue-dark: #39afd9;
+  --blue-deep: #247fa5;
+  --blue-pale: #f0fbff;
+  --blue-soft: #dff6ff;
+  --ink: #315b70;
+  --line: #a9e2f4;
+}
+
+body {
+  margin: 0;
+  padding: 30px 18px;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(255,255,255,.9) 0 5px, transparent 6px),
+    radial-gradient(circle at 88% 25%, rgba(255,255,255,.7) 0 7px, transparent 8px),
+    linear-gradient(135deg, #e8faff, #ccefff);
+  color: var(--ink);
+  font-family: "Arial", "Meiryo", sans-serif;
+}
+
+.app {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 28px;
+  background: rgba(255,255,255,.94);
+  border: 3px solid #9cdef2;
+  border-radius: 30px;
+  box-shadow: 0 10px 28px rgba(53,157,195,.17);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-bottom: 18px;
+  border-bottom: 2px dashed var(--line);
+}
+
+.header-title h1 {
+  margin: 0;
+  color: var(--blue-dark);
+  font-size: 30px;
+  letter-spacing: .04em;
+}
+
+.today-date {
+  margin: 5px 0 0;
+  color: #6398ad;
+  font-size: 13px;
+}
+
+h2 {
+  margin: 0;
+  color: var(--blue-deep);
+  font-size: 20px;
+}
+
+.todo-form {
+  margin: 25px 0 28px;
+}
+
+.todo-form > label,
+.field-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #397f9c;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.todo-form > input,
+.field-group input,
+.field-group select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 2px solid #b5e8f7;
+  border-radius: 14px;
+  background: #f7fdff;
+  color: var(--ink);
+  font: inherit;
+  outline: none;
+}
+
+.todo-form input:focus,
+.field-group select:focus {
+  border-color: var(--blue-dark);
+  box-shadow: 0 0 0 3px rgba(105,197,232,.18);
+}
+
+.form-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.field-group {
+  min-width: 0;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+/* 猫のシルエット型ボタン */
+.cat-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+
+  width: 104px;
+  height: 88px;
+  padding: 19px 8px 3px;
+
+  border: 0;
+  background: linear-gradient(145deg, #b8edfc, #65c5e8);
+  color: #ffffff;
+
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: .02em;
+
+  cursor: pointer;
+
+  /* 耳と顔がつながった猫の形 */
+  clip-path: polygon(
+    8% 29%,
+    5% 12%,
+    10% 5%,
+    19% 7%,
+    34% 25%,
+    42% 22%,
+    50% 22%,
+    58% 22%,
+    66% 25%,
+    81% 7%,
+    90% 5%,
+    95% 12%,
+    92% 29%,
+    98% 47%,
+    97% 66%,
+    91% 81%,
+    80% 92%,
+    65% 98%,
+    35% 98%,
+    20% 92%,
+    9% 81%,
+    3% 66%,
+    2% 47%
+  );
+
+  filter:
+    drop-shadow(0 0 2px #ffffff)
+    drop-shadow(0 4px 0 #399fc6);
+
+  transition: transform .15s, filter .15s;
+}
+
+.cat-button:hover {
+  transform: translateY(-3px);
+
+  filter:
+    drop-shadow(0 0 2px #ffffff)
+    drop-shadow(0 7px 0 #399fc6);
+}
+
+.cat-button:active {
+  transform: translateY(2px);
+
+  filter:
+    drop-shadow(0 0 2px #ffffff)
+    drop-shadow(0 2px 0 #399fc6);
+}
+
+.button-text {
+  position: relative;
+  z-index: 1;
+  transform: translateY(8px);
+  text-shadow: 0 1px 2px rgba(27,104,137,.45);
+}
+
+.small-cat-button {
+  width: 112px;
+  height: 88px;
+  font-size: 12px;
+}
+
+.cat-button:focus-visible {
+  outline: 3px solid #277da6;
+  outline-offset: 5px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 30px 0 12px;
+  padding-bottom: 9px;
+  border-bottom: 2px dashed var(--line);
+}
+
+.heading-decoration {
+  color: #53b6dc;
+  font-size: 21px;
+}
+
+.folder-section {
+  margin-top: 25px;
+}
+
+.folder-section .section-heading {
+  margin-top: 0;
+}
+
+.folder-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px 12px;
+  padding: 7px 5px 4px;
+}
+
+/* 教科フォルダの猫型ボタン */
+.folder-button {
+  width: 88px;
+  height: 76px;
+  padding: 14px 5px 3px;
+  font-size: 11px;
+}
+
+.folder-button.active {
+  background: linear-gradient(145deg, #8bdcf5, #38afd9);
+
+  filter:
+    drop-shadow(0 0 2px #ffffff)
+    drop-shadow(0 4px 0 #258eb9);
+}
+
+.folder-add-row {
+  margin-top: 12px;
+}
+
+/* ToDo一覧 */
+.todo-list {
+  padding: 0;
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 12px 0;
+  padding: 14px;
+  border: 2px solid #b3e8f6;
+  border-radius: 17px;
+  background: #f2fbff;
+}
+
+.todo-item:nth-child(even) {
+  background: #e9f8fd;
+}
+
+.todo-item input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: #36a9d2;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.todo-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-text {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+
+.completed .todo-text {
+  color: #9ab3bd;
+  text-decoration: line-through;
+}
+
+.todo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 7px;
+  font-size: 11px;
+  color: #5b9bb4;
+}
+
+.todo-subject,
+.due-date {
+  display: inline-block;
+}
+
+/* 削除ボタン */
+.delete-button {
+  width: 70px;
+  height: 62px;
+  padding: 12px 3px 2px;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.empty-message {
+  padding: 18px 10px;
+  color: #79a9ba;
+  text-align: center;
+  font-size: 13px;
+}
+
+footer {
+  margin-top: 30px;
+  padding-top: 14px;
+  border-top: 1px dashed #a8dced;
+  color: #78a6b7;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 520px) {
+  body {
+    padding: 14px 9px;
+  }
+
+  .app {
+    padding: 20px 14px;
+  }
+
+  .form-options {
+    grid-template-columns: 1fr;
+  }
+
+  .todo-item {
+    gap: 8px;
+    padding: 11px;
+  }
+
+  .delete-button {
+    width: 64px;
+    height: 58px;
+    font-size: 10px;
+  }
+}
+
+
+
