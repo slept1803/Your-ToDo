@@ -4,93 +4,128 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Study ToDo</title>
+  <title>ToDo</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <main class="app">
     <header class="app-header">
+      <img class="app-icon" src="image/notebook.svg" alt="Note">
       <div class="header-title">
-        <h1>My ToDo</h1>
+        <h1>ToDo</h1>
         <p id="today-date" class="today-date" aria-live="polite"></p>
       </div>
     </header>
 
-    <form id="todo-form" class="todo-form">
-      <label for="todo-input">やること</label>
-      <input
-        id="todo-input"
-        type="text"
-        maxlength="100"
-        placeholder="やることを入力してね"
-        required
-      >
-
-      <div class="form-options">
-        <div class="field-group">
-          <label for="subject-select">教科フォルダ</label>
-          <select id="subject-select"></select>
+    <!-- Monthly calendar -->
+    <section class="calendar-section" aria-labelledby="calendar-heading">
+      <div class="calendar-top">
+        <h2 id="calendar-heading">Calendar</h2>
+        <div class="calendar-controls">
+          <button type="button" id="calendar-prev" class="calendar-nav" aria-label="Previous month">‹</button>
+          <span id="calendar-month" class="calendar-month" aria-live="polite"></span>
+          <button type="button" id="calendar-next" class="calendar-nav" aria-label="Next month">›</button>
         </div>
+      </div>
+      <div class="calendar-weekdays" aria-hidden="true">
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+        <span>Thu</span><span>Fri</span><span>Sat</span>
+      </div>
+      <div id="calendar-days" class="calendar-days" aria-label="Dates"></div>
+      <button type="button" id="calendar-today" class="calendar-today">Today</button>
+    </section>
 
-        <div class="field-group">
-          <label for="due-date">期限の日付</label>
-          <input id="due-date" type="date">
+    <form id="todo-form" class="todo-form">
+      <label for="todo-input">Things to do</label>
+
+      <div class="form-row">
+        <input
+          id="todo-input"
+          type="text"
+          maxlength="100"
+          placeholder="Enter what you need to do"
+          required
+        >
+
+        <div class="button-action">
+          <button type="submit" class="sew-button add-button" aria-label="Add">
+            <span class="button-text">Add</span>
+          </button>
         </div>
       </div>
 
-      <div class="form-actions">
-        <button
-          type="submit"
-          class="cat-button add-button"
-          aria-label="ToDoを追加"
-        >
-          <span class="button-text">追加</span>
-        </button>
+      <div class="reminder-area">
+        <div class="button-action reminder-action">
+          <button
+            type="button"
+            id="reminder-toggle"
+            class="sew-button reminder-toggle"
+            aria-label="Setting Reminders"
+            aria-expanded="false"
+            aria-controls="reminder-panel"
+          ><span class="button-text">Set Reminder</span></button>
+        </div>
+
+        <div id="reminder-panel" class="reminder-panel" hidden>
+          <label for="reminder-date">Reminder Date and Time</label>
+          <input id="reminder-date" type="datetime-local">
+          <p class="reminder-note">You'll receive a notification when the date and time arrive.</p>
+
+          <div class="button-action">
+            <button type="button" id="notification-button" class="sew-button notification-button" aria-label="Allow Notifications">
+              <span class="button-text">Allow Notifications</span>
+            </button>
+          </div>
+          <p id="notification-status" class="notification-status">Please allow notifications.</p>
+        </div>
       </div>
     </form>
 
-    <section class="folder-section" aria-labelledby="folder-heading">
+    <section class="diary-section" aria-labelledby="diary-heading">
       <div class="section-heading">
-        <h2 id="folder-heading">教科フォルダ</h2>
-        <span class="heading-decoration">🐾</span>
+        <h2 id="diary-heading">One-Line Diary</h2>
+        <span class="heading-decoration">✧</span>
       </div>
 
-      <div
-        id="folder-list"
-        class="folder-list"
-        aria-label="教科フォルダ一覧"
-      ></div>
+      <p class="diary-description">Write about today's events and feelings in a diary.</p>
 
-      <div class="folder-add-row">
-        <button
-          type="button"
-          id="add-folder-button"
-          class="cat-button small-cat-button"
-        >
-          <span class="button-text">教科を追加</span>
+      <div class="button-action diary-toggle-action">
+        <button type="button" id="diary-toggle" class="sew-button diary-toggle" aria-label="Write a One-Line Diary" aria-expanded="false" aria-controls="diary-panel">
+          <span class="button-text">Write Diary</span>
         </button>
+      </div>
+
+      <div id="diary-panel" class="diary-panel" hidden>
+        <label for="diary-input">Today's Diary</label>
+        <textarea id="diary-input" maxlength="200" rows="3" placeholder="How was your day today?"></textarea>
+
+        <div class="diary-save-area">
+          <div class="button-action">
+            <button type="button" id="diary-save" class="sew-button diary-save" aria-label="Save Diary">
+              <span class="button-text">Save</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="diary-history">
+        <h3>Diary Records</h3>
+        <ul id="diary-list" class="diary-list"></ul>
+        <p id="diary-empty" class="empty-message">There are no diary records yet.</p>
       </div>
     </section>
 
     <section class="todo-section" aria-labelledby="todo-heading">
       <div class="section-heading">
-        <h2 id="todo-heading">Tasks</h2>
-        <span class="heading-decoration">✦</span>
+        <h2 id="todo-heading">ToDo List</h2>
+        <span class="heading-decoration">✧</span>
       </div>
-
       <ul id="todo-list" class="todo-list"></ul>
-
-      <p id="empty-message" class="empty-message">
-        このフォルダにはまだToDoがありません。
-      </p>
+      <p id="empty-message" class="empty-message">No tasks yet. Add your first task!</p>
     </section>
 
-    <footer>
-      データはこのブラウザに保存されます。
-    </footer>
+    <footer>Data is saved in this browser.</footer>
   </main>
 </body>
 </html>
-
-

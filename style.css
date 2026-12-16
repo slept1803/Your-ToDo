@@ -1,256 +1,514 @@
-
 * {
   box-sizing: border-box;
 }
 
-:root {
-  --blue: #83d5f1;
-  --blue-dark: #39afd9;
-  --blue-deep: #247fa5;
-  --blue-pale: #f0fbff;
-  --blue-soft: #dff6ff;
-  --ink: #315b70;
-  --line: #a9e2f4;
-}
-
 body {
-  margin: 0;
-  padding: 30px 18px;
-  background:
-    radial-gradient(circle at 12% 12%, rgba(255,255,255,.9) 0 5px, transparent 6px),
-    radial-gradient(circle at 88% 25%, rgba(255,255,255,.7) 0 7px, transparent 8px),
-    linear-gradient(135deg, #e8faff, #ccefff);
-  color: var(--ink);
   font-family: "Arial", "Meiryo", sans-serif;
+  margin: 0;
+  padding: 30px 20px;
+  background: #fff8e7;
+  color: #59404b;
 }
 
 .app {
-  max-width: 700px;
+  max-width: 650px;
   margin: 0 auto;
   padding: 28px;
-  background: rgba(255,255,255,.94);
-  border: 3px solid #9cdef2;
-  border-radius: 30px;
-  box-shadow: 0 10px 28px rgba(53,157,195,.17);
+  background: #ffffff;
+  border: 3px solid #ff9fc5;
+  border-radius: 26px;
+  box-shadow: 0 7px 20px rgba(240, 65, 140, 0.15);
 }
+
+/* ヘッダー */
 
 .app-header {
   display: flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
+  gap: 12px;
   padding-bottom: 18px;
-  border-bottom: 2px dashed var(--line);
+  border-bottom: 2px dashed #ff83b2;
 }
 
-.header-title h1 {
+.app-icon {
+  width: 48px;
+  height: 48px;
+}
+
+h1 {
   margin: 0;
-  color: var(--blue-dark);
   font-size: 30px;
-  letter-spacing: .04em;
+  color: #ed3285;
 }
 
-.today-date {
-  margin: 5px 0 0;
-  color: #6398ad;
-  font-size: 13px;
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #b56c88;
 }
 
 h2 {
-  margin: 0;
-  color: var(--blue-deep);
   font-size: 20px;
+  margin-bottom: 8px;
+  color: #e94389;
 }
+
+/* 入力欄 */
 
 .todo-form {
-  margin: 25px 0 28px;
+  margin: 25px 0;
 }
 
-.todo-form > label,
-.field-group label {
+.todo-form label,
+.reminder-panel label,
+.diary-panel label {
   display: block;
   margin-bottom: 8px;
-  color: #397f9c;
   font-weight: bold;
-  font-size: 14px;
+  color: #a84c73;
 }
 
-.todo-form > input,
-.field-group input,
-.field-group select {
-  width: 100%;
+.form-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 15px;
+}
+
+.form-row input {
+  flex: 1;
   min-width: 0;
   padding: 12px;
-  border: 2px solid #b5e8f7;
-  border-radius: 14px;
-  background: #f7fdff;
-  color: var(--ink);
-  font: inherit;
+  border: 2px solid #ffacd0;
+  border-radius: 12px;
+  background: #fff7fb;
+  font-size: 14px;
   outline: none;
 }
 
-.todo-form input:focus,
-.field-group select:focus {
-  border-color: var(--blue-dark);
-  box-shadow: 0 0 0 3px rgba(105,197,232,.18);
+.form-row input:focus,
+.diary-panel textarea:focus,
+.reminder-panel input:focus {
+  border-color: #ed3285;
 }
 
-.form-options {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 16px;
-}
+/* ボタンとラベル */
 
-.field-group {
-  min-width: 0;
-}
-
-.form-actions {
+.button-action {
   display: flex;
-  justify-content: center;
-  margin-top: 22px;
-}
-
-/* 猫のシルエット型ボタン */
-.cat-button {
-  display: inline-flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  position: relative;
+  gap: 6px;
+  flex-shrink: 0;
+}
 
-  width: 104px;
-  height: 88px;
-  padding: 19px 8px 3px;
-
-  border: 0;
-  background: linear-gradient(145deg, #b8edfc, #65c5e8);
-  color: #ffffff;
-
-  font-weight: 800;
+.button-label {
   font-size: 13px;
-  letter-spacing: .02em;
+  font-weight: bold;
+  color: #a83f70;
+  text-align: center;
+}
 
+/* 服についているボタン */
+
+.sew-button {
+  position: relative;
+  display: block;
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  padding: 0;
+  border: 3px dashed #ffffff;
+  border-radius: 50%;
   cursor: pointer;
 
-  /* 耳と顔がつながった猫の形 */
-  clip-path: polygon(
-    8% 29%,
-    5% 12%,
-    10% 5%,
-    19% 7%,
-    34% 25%,
-    42% 22%,
-    50% 22%,
-    58% 22%,
-    66% 25%,
-    81% 7%,
-    90% 5%,
-    95% 12%,
-    92% 29%,
-    98% 47%,
-    97% 66%,
-    91% 81%,
-    80% 92%,
-    65% 98%,
-    35% 98%,
-    20% 92%,
-    9% 81%,
-    3% 66%,
-    2% 47%
+  background: linear-gradient(
+    145deg,
+    #ffb4d3 0%,
+    #ff65a4 55%,
+    #ed287f 100%
   );
 
-  filter:
-    drop-shadow(0 0 2px #ffffff)
-    drop-shadow(0 4px 0 #399fc6);
+  box-shadow:
+    0 5px 0 #c92870,
+    0 7px 10px rgba(190, 40, 100, 0.15),
+    inset 2px 3px 6px rgba(255, 255, 255, 0.7);
 
-  transition: transform .15s, filter .15s;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
 }
 
-.cat-button:hover {
+/* 4つの穴を上下左右均等に配置 */
+
+.sew-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      #a51c58 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 25% 25% / 50% 50% no-repeat,
+
+    radial-gradient(
+      circle,
+      #a51c58 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 75% 25% / 50% 50% no-repeat,
+
+    radial-gradient(
+      circle,
+      #a51c58 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 25% 75% / 50% 50% no-repeat,
+
+    radial-gradient(
+      circle,
+      #a51c58 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 75% 75% / 50% 50% no-repeat;
+
+  pointer-events: none;
+}
+
+.sew-button:hover {
   transform: translateY(-3px);
-
-  filter:
-    drop-shadow(0 0 2px #ffffff)
-    drop-shadow(0 7px 0 #399fc6);
+  box-shadow:
+    0 8px 0 #c92870,
+    0 10px 12px rgba(190, 40, 100, 0.15),
+    inset 2px 3px 6px rgba(255, 255, 255, 0.7);
 }
 
-.cat-button:active {
-  transform: translateY(2px);
-
-  filter:
-    drop-shadow(0 0 2px #ffffff)
-    drop-shadow(0 2px 0 #399fc6);
+.sew-button:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 2px 0 #c92870,
+    inset 2px 3px 6px rgba(255, 255, 255, 0.5);
 }
 
-.button-text {
-  position: relative;
-  z-index: 1;
-  transform: translateY(8px);
-  text-shadow: 0 1px 2px rgba(27,104,137,.45);
+.sew-button:focus-visible,
+.delete-button:focus-visible,
+.diary-delete-button:focus-visible {
+  outline: 3px solid #a36be0;
+  outline-offset: 4px;
 }
 
-.small-cat-button {
-  width: 112px;
-  height: 88px;
+/* 黄色のボタン */
+
+.reminder-toggle,
+.notification-button {
+  background: linear-gradient(
+    145deg,
+    #fff9df 0%,
+    #f7e8ad 55%,
+    #eed58b 100%
+  );
+
+  box-shadow:
+    0 5px 0 #cbb477,
+    0 7px 10px rgba(190, 165, 105, 0.13),
+    inset 2px 3px 6px rgba(255, 255, 255, 0.8);
+}
+
+.reminder-toggle::after,
+.notification-button::after {
+  background:
+    radial-gradient(
+      circle,
+      #9b8650 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 25% 25% / 50% 50% no-repeat,
+
+    radial-gradient(
+      circle,
+      #9b8650 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 75% 25% / 50% 50% no-repeat,
+
+    radial-gradient(
+      circle,
+      #9b8650 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 25% 75% / 50% 50% no-repeat,
+
+    radial-gradient(
+      circle,
+      #9b8650 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 75% 75% / 50% 50% no-repeat;
+}
+
+.reminder-toggle:hover,
+.notification-button:hover {
+  box-shadow:
+    0 8px 0 #cbb477,
+    0 10px 12px rgba(190, 165, 105, 0.13),
+    inset 2px 3px 6px rgba(255, 255, 255, 0.8);
+}
+
+.reminder-toggle:active,
+.notification-button:active {
+  box-shadow:
+    0 2px 0 #cbb477,
+    inset 2px 3px 6px rgba(255, 255, 255, 0.5);
+}
+
+.reminder-action {
+  align-items: flex-start;
+  width: fit-content;
+}
+
+.reminder-action .button-label {
+  width: 56px;
+  line-height: 1.4;
+}
+
+.reminder-area {
+  margin-top: 20px;
+}
+
+/* リマインダーパネル */
+
+.reminder-panel {
+  margin-top: 15px;
+  padding: 18px;
+  border: 2px dashed #eadba8;
+  border-radius: 16px;
+  background: #fffdf4;
+}
+
+.reminder-panel[hidden] {
+  display: none;
+}
+
+.reminder-panel label {
+  color: #95845a;
+}
+
+.reminder-panel input {
+  width: 100%;
+  max-width: 100%;
+  padding: 10px;
+  border: 2px solid #eadba8;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #59454a;
+  font-size: 14px;
+  outline: none;
+}
+
+.reminder-note {
   font-size: 12px;
+  color: #a48b45;
 }
 
-.cat-button:focus-visible {
-  outline: 3px solid #277da6;
-  outline-offset: 5px;
+.notification-status {
+  margin-bottom: 0;
+  font-size: 12px;
+  color: #927e67;
 }
+
+/* 見出し */
 
 .section-heading {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 30px 0 12px;
-  padding-bottom: 9px;
-  border-bottom: 2px dashed var(--line);
+  margin-top: 30px;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed #ff83b2;
 }
 
 .heading-decoration {
-  color: #53b6dc;
-  font-size: 21px;
+  color: #e8d69a;
+  font-size: 22px;
 }
 
-.folder-section {
-  margin-top: 25px;
+/* 一言日記 */
+
+.diary-section {
+  margin-top: 30px;
+  padding: 18px;
+  border: 2px solid #ffacd0;
+  border-radius: 18px;
+  background: #fff7fb;
 }
 
-.folder-section .section-heading {
+.diary-section .section-heading {
   margin-top: 0;
 }
 
-.folder-list {
+.diary-description {
+  font-size: 13px;
+  color: #a86c84;
+  line-height: 1.7;
+}
+
+.diary-toggle-action {
+  margin: 15px auto;
+}
+
+.diary-toggle {
+  background: linear-gradient(
+    145deg,
+    #fff9df,
+    #f7e8ad 55%,
+    #eed58b
+  );
+
+  box-shadow:
+    0 5px 0 #cbb477,
+    inset 2px 3px 6px rgba(255, 255, 255, 0.8);
+}
+
+.diary-toggle::after,
+.diary-save::after {
+  background:
+    radial-gradient(
+      circle,
+      #9b8650 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 25% 25% / 50% 50% no-repeat,
+
+    radial-gradient(
+      circle,
+      #9b8650 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 75% 25% / 50% 50% no-repeat,
+
+    radial-gradient(
+      circle,
+      #9b8650 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 25% 75% / 50% 50% no-repeat,
+
+    radial-gradient(
+      circle,
+      #9b8650 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 75% 75% / 50% 50% no-repeat;
+}
+
+.diary-toggle-action .button-label {
+  color: #95845a;
+}
+
+.diary-panel {
+  margin-top: 15px;
+  padding: 15px;
+  border-radius: 14px;
+  background: #fff8dc;
+}
+
+.diary-panel[hidden] {
+  display: none;
+}
+
+.diary-panel label {
+  color: #95845a;
+}
+
+.diary-panel textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #eadba8;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #59454a;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  outline: none;
+}
+
+.diary-save-area {
   display: flex;
-  flex-wrap: wrap;
-  gap: 15px 12px;
-  padding: 7px 5px 4px;
-}
-
-/* 教科フォルダの猫型ボタン */
-.folder-button {
-  width: 88px;
-  height: 76px;
-  padding: 14px 5px 3px;
-  font-size: 11px;
-}
-
-.folder-button.active {
-  background: linear-gradient(145deg, #8bdcf5, #38afd9);
-
-  filter:
-    drop-shadow(0 0 2px #ffffff)
-    drop-shadow(0 4px 0 #258eb9);
-}
-
-.folder-add-row {
+  justify-content: flex-end;
   margin-top: 12px;
 }
 
+.diary-save {
+  background: linear-gradient(
+    145deg,
+    #ffb4d3,
+    #ff65a4 55%,
+    #ed287f
+  );
+}
+
+.diary-history {
+  margin-top: 25px;
+}
+
+.diary-history h3 {
+  font-size: 15px;
+  color: #d94c8b;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #ff9fc5;
+}
+
+.diary-list {
+  padding: 0;
+  list-style: none;
+}
+
+.diary-item {
+  margin: 12px 0;
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid #ffb6d0;
+  background: #ffffff;
+}
+
+.diary-date {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 11px;
+  color: #d77b9c;
+}
+
+.diary-text {
+  display: block;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  color: #59404b;
+}
+
+.diary-delete-button {
+  margin-top: 8px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 20px;
+  background: #ffdae7;
+  color: #a83f70;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.diary-delete-button:hover {
+  background: #ffb6d0;
+}
+
 /* ToDo一覧 */
+
 .todo-list {
   padding: 0;
   list-style: none;
@@ -259,24 +517,25 @@ h2 {
 .todo-item {
   display: flex;
   align-items: center;
-  gap: 11px;
+  flex-wrap: wrap;
+  gap: 10px;
   margin: 12px 0;
   padding: 14px;
-  border: 2px solid #b3e8f6;
-  border-radius: 17px;
-  background: #f2fbff;
+  border: 2px solid #ffb9d3;
+  border-radius: 14px;
+  background: #fff5fa;
 }
 
 .todo-item:nth-child(even) {
-  background: #e9f8fd;
+  background: #fffdf4;
+  border-color: #eadfb9;
 }
 
 .todo-item input[type="checkbox"] {
   width: 19px;
   height: 19px;
-  accent-color: #36a9d2;
+  accent-color: #f02e85;
   cursor: pointer;
-  flex-shrink: 0;
 }
 
 .todo-content {
@@ -291,72 +550,302 @@ h2 {
 }
 
 .completed .todo-text {
-  color: #9ab3bd;
   text-decoration: line-through;
+  color: #b9a6a9;
 }
 
-.todo-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 10px;
-  margin-top: 7px;
-  font-size: 11px;
-  color: #5b9bb4;
+.reminder-time {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #a99767;
 }
 
-.todo-subject,
-.due-date {
-  display: inline-block;
+.completed .reminder-time {
+  color: #b9a6a9;
 }
 
 /* 削除ボタン */
-.delete-button {
-  width: 70px;
-  height: 62px;
-  padding: 12px 3px 2px;
-  font-size: 10px;
-  flex-shrink: 0;
-}
 
-.empty-message {
-  padding: 18px 10px;
-  color: #79a9ba;
-  text-align: center;
+.delete-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px;
+  border: none;
+  background: transparent;
+  color: #a83f70;
+  font-weight: bold;
+  cursor: pointer;
   font-size: 13px;
 }
 
-footer {
-  margin-top: 30px;
-  padding-top: 14px;
-  border-top: 1px dashed #a8dced;
-  color: #78a6b7;
+.delete-button::before {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px dashed #ffffff;
+  background: linear-gradient(
+    145deg,
+    #ffb0d1,
+    #f52282
+  );
+  box-shadow:
+    0 3px 0 #c92d70,
+    inset 2px 3px 5px rgba(255, 255, 255, 0.6);
+}
+
+.delete-button:hover {
+  color: #ed247c;
+  transform: translateY(-2px);
+}
+
+/* 共通 */
+
+.empty-message {
+  padding: 20px 10px;
   text-align: center;
+  color: #b56c88;
+  font-size: 14px;
+}
+
+/* フッター */
+
+footer {
+  margin-top: 35px;
+  padding-top: 15px;
+  border-top: 1px dashed #ff91b8;
   font-size: 12px;
+  text-align: center;
+  color: #b56c88;
 }
 
 /* スマートフォン対応 */
-@media (max-width: 520px) {
+
+@media (max-width: 480px) {
   body {
-    padding: 14px 9px;
+    padding: 15px 10px;
   }
 
   .app {
-    padding: 20px 14px;
+    padding: 20px 15px;
   }
 
-  .form-options {
-    grid-template-columns: 1fr;
+  .form-row {
+    gap: 8px;
   }
 
   .todo-item {
     gap: 8px;
-    padding: 11px;
+  }
+}
+
+/* ------------------------------
+   Button text above the four holes
+------------------------------ */
+
+.sew-button {
+  width: 82px;
+  height: 82px;
+  min-width: 82px;
+  overflow: hidden;
+}
+
+.sew-button::after {
+  z-index: 1;
+}
+
+.button-text {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 7px;
+  color: #71324d;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+
+.add-button .button-text,
+.diary-save .button-text {
+  font-size: 13px;
+}
+
+.reminder-toggle .button-text,
+.notification-button .button-text,
+.diary-toggle .button-text {
+  font-size: 10px;
+}
+
+/* Header date */
+
+.header-title {
+  min-width: 0;
+}
+
+.today-date {
+  margin: 4px 0 0;
+  color: #b56c88;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Calendar */
+
+.calendar-section {
+  width: min(100%, 430px);
+  margin: 18px auto 22px;
+  padding: 12px;
+  border: 2px solid #ffacd0;
+  border-radius: 18px;
+  background: #fff7fb;
+}
+
+.calendar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.calendar-top h2 {
+  margin: 0;
+}
+
+.calendar-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.calendar-month {
+  min-width: 105px;
+  color: #a84c73;
+  font-size: 13px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.calendar-nav,
+.calendar-today {
+  border: 1px solid #ff9fc5;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #d94c8b;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.calendar-nav {
+  width: 30px;
+  height: 30px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.calendar-weekdays,
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  text-align: center;
+}
+
+.calendar-weekdays {
+  margin-bottom: 5px;
+  color: #b56c88;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.calendar-days button,
+.calendar-days span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #59404b;
+  font: inherit;
+  font-size: 11px;
+}
+
+.calendar-days button {
+  cursor: pointer;
+}
+
+.calendar-days button:hover {
+  background: #ffe2ee;
+}
+
+.calendar-days .today {
+  background: #ed3285;
+  color: #ffffff;
+  font-weight: bold;
+  box-shadow: 0 2px 5px rgba(237, 50, 133, 0.25);
+}
+
+.calendar-days .selected-day:not(.today) {
+  outline: 2px solid #ed3285;
+  outline-offset: -2px;
+}
+
+.calendar-days .other-month {
+  color: #cbb8c0;
+}
+
+.calendar-today {
+  display: block;
+  margin: 9px 0 0 auto;
+  padding: 5px 11px;
+  font-size: 10px;
+}
+
+.calendar-nav:hover,
+.calendar-today:hover {
+  background: #ffe2ee;
+}
+
+@media (max-width: 480px) {
+  .sew-button {
+    width: 74px;
+    height: 74px;
+    min-width: 74px;
   }
 
-  .delete-button {
-    width: 64px;
-    height: 58px;
+  .button-text {
+    padding: 10px 5px;
     font-size: 10px;
+  }
+
+  .calendar-section {
+    width: min(100%, 390px);
+    padding: 10px;
+  }
+
+  .calendar-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .calendar-controls {
+    align-self: flex-end;
+    width: 100%;
+    justify-content: space-between;
   }
 }
 
